@@ -1,0 +1,20 @@
+
+> todo-ai-chatbot-frontend@1.0.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 3s
+ ○ Compiling / ...
+ ✓ Compiled / in 3.3s (272 modules)
+ ✓ Compiled in 347ms (272 modules)
+ GET / 200 in 3907ms
+ GET / 200 in 32ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 1580ms (270 modules)
+ GET /dashboard 404 in 1731ms
+ GET /dashboard 404 in 36ms
+ GET /chat 404 in 38ms

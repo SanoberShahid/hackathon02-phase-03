@@ -1,0 +1,61 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\Pcw\\Desktop\\todo-ai-chatbot-phase03\\todo-ai-chatbot\\backend']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [13660] using WatchFiles
+INFO:     Started server process [8648]
+INFO:     Waiting for application startup.
+2026-02-16 23:30:19,235 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:19,236 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("tasks")
+2026-02-16 23:30:19,236 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-16 23:30:19,238 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("conversations")
+2026-02-16 23:30:19,238 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-16 23:30:19,239 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("messages")
+2026-02-16 23:30:19,240 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-16 23:30:19,241 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     Application startup complete.
+2026-02-16 23:30:56,323 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:56,325 INFO sqlalchemy.engine.Engine INSERT INTO conversations (user_id, created_at, updated_at) VALUES (?, ?, ?)
+2026-02-16 23:30:56,326 INFO sqlalchemy.engine.Engine [generated in 0.00030s] ('newuser', '2026-02-16 18:30:56.321995', '2026-02-16 18:30:56.322482')
+2026-02-16 23:30:56,328 INFO sqlalchemy.engine.Engine COMMIT
+2026-02-16 23:30:56,335 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:56,339 INFO sqlalchemy.engine.Engine SELECT conversations.id, conversations.user_id, conversations.created_at, conversations.updated_at 
+FROM conversations 
+WHERE conversations.id = ?
+2026-02-16 23:30:56,339 INFO sqlalchemy.engine.Engine [generated in 0.00037s] (7,)
+2026-02-16 23:30:56,341 INFO sqlalchemy.engine.Engine COMMIT
+2026-02-16 23:30:56,342 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:56,345 INFO sqlalchemy.engine.Engine INSERT INTO messages (conversation_id, user_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)
+2026-02-16 23:30:56,345 INFO sqlalchemy.engine.Engine [generated in 0.00039s] (7, 'newuser', 'user', 'Add a task to test new structure', '2026-02-16 18:30:56.342214')
+2026-02-16 23:30:56,348 INFO sqlalchemy.engine.Engine COMMIT
+2026-02-16 23:30:56,355 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:56,357 INFO sqlalchemy.engine.Engine SELECT messages.conversation_id, messages.user_id, messages.role, messages.content, messages.id, messages.created_at 
+FROM messages 
+WHERE messages.id = ?
+2026-02-16 23:30:56,357 INFO sqlalchemy.engine.Engine [generated in 0.00036s] (49,)
+2026-02-16 23:30:56,358 INFO sqlalchemy.engine.Engine COMMIT
+2026-02-16 23:30:56,359 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:56,361 INFO sqlalchemy.engine.Engine SELECT messages.conversation_id, messages.user_id, messages.role, messages.content, messages.id, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = ?
+2026-02-16 23:30:56,361 INFO sqlalchemy.engine.Engine [generated in 0.00024s] (7,)
+2026-02-16 23:30:56,362 INFO sqlalchemy.engine.Engine COMMIT
+2026-02-16 23:30:56,363 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:56,364 INFO sqlalchemy.engine.Engine INSERT INTO tasks (user_id, title, description, completed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)
+2026-02-16 23:30:56,364 INFO sqlalchemy.engine.Engine [generated in 0.00030s] ('newuser', 'test new structure', None, 0, '2026-02-16 18:30:56.362646', '2026-02-16 18:30:56.362832')
+2026-02-16 23:30:56,366 INFO sqlalchemy.engine.Engine COMMIT
+2026-02-16 23:30:56,373 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:56,374 INFO sqlalchemy.engine.Engine SELECT tasks.user_id, tasks.title, tasks.description, tasks.completed, tasks.id, tasks.created_at, tasks.updated_at 
+FROM tasks 
+WHERE tasks.id = ?
+2026-02-16 23:30:56,374 INFO sqlalchemy.engine.Engine [generated in 0.00036s] (11,)
+2026-02-16 23:30:56,376 INFO sqlalchemy.engine.Engine COMMIT
+2026-02-16 23:30:56,377 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:56,377 INFO sqlalchemy.engine.Engine INSERT INTO messages (conversation_id, user_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)
+2026-02-16 23:30:56,378 INFO sqlalchemy.engine.Engine [cached since 0.03274s ago] (7, 'newuser', 'assistant', "I've added the task 'test new structure' to your list.", '2026-02-16 18:30:56.377002')
+2026-02-16 23:30:56,380 INFO sqlalchemy.engine.Engine COMMIT
+2026-02-16 23:30:56,391 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-16 23:30:56,392 INFO sqlalchemy.engine.Engine SELECT messages.conversation_id, messages.user_id, messages.role, messages.content, messages.id, messages.created_at 
+FROM messages 
+WHERE messages.id = ?
+2026-02-16 23:30:56,392 INFO sqlalchemy.engine.Engine [cached since 0.03521s ago] (50,)
+2026-02-16 23:30:56,393 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:62699 - "POST /api/newuser/chat HTTP/1.1" 200 OK
